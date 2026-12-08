@@ -1361,6 +1361,24 @@
     </div>
   </dialog>
 
+  <!-- Modal Redes Sociales (Instagram / TikTok) -->
+  <dialog id="socialModal">
+    <div class="m-head">
+      <h2 id="smTitle"><i class="ph-duotone ph-instagram-logo"></i> Red social</h2>
+      <button class="m-x" type="button" data-close="socialModal" aria-label="Cerrar"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="m-body" style="text-align:center;align-items:center;padding:26px 22px;gap:12px">
+      <i id="smIcon" class="ph-duotone ph-instagram-logo" style="font-size:48px;color:var(--amber)"></i>
+      <p id="smDesc" style="font-size:14.5px;color:var(--ink);line-height:1.6;max-width:38ch"></p>
+      <p id="smHint" style="font-size:12.5px;color:var(--ink-3);max-width:38ch"></p>
+    </div>
+    <div class="m-foot" style="justify-content:center">
+      <button type="button" class="btn-sec" id="smConfigBtn"><i class="ph ph-sliders-horizontal"></i> Configurar mi enlace</button>
+      <a class="btn-order" id="smGoBtn" href="#" target="_blank" rel="noopener" style="flex:none;display:none">Abrir perfil <i class="ph ph-arrow-up-right"></i></a>
+      <button type="button" class="btn-order" id="smOkBtn" data-close="socialModal" style="flex:none">Entendido</button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast"><i class="ph-duotone ph-sparkle"></i><span id="toastMsg"></span></div>
 
   <script>
@@ -1373,7 +1391,7 @@
       kicker: 'CARTA DIGITAL QR · COCINA MEDITERRÁNEA & BRASAS',
       desc: 'Toca cualquier plato para personalizar términos, agregar extras y enviar tu comanda directo a cocina o dividir la cuenta en mesa.',
       mesa: 'Mesa 07',
-      ig: 'https://www.instagram.com/ideasmagna/',
+      ig: '',
       tt: '',
       bannerImg: ''
     };
@@ -1533,11 +1551,44 @@
       }
     }
 
-    document.getElementById('socialTt').addEventListener('click', (e) => {
-      if (!brand.tt) {
-        e.preventDefault();
-        showToast('Agrega el enlace de TikTok de tu local en "Quiero probar cómo se ve mi menú".');
+    function openSocialModal(network) {
+      const isIg = network === 'ig';
+      const netName = isIg ? 'Instagram' : 'TikTok';
+      const icoClass = isIg ? 'ph-duotone ph-instagram-logo' : 'ph-duotone ph-tiktok-logo';
+      const customUrl = (isIg ? brand.ig : brand.tt || '').trim();
+
+      document.getElementById('smTitle').innerHTML = `<i class="${icoClass}"></i> ${netName} · ${brand.name}`;
+      document.getElementById('smIcon').className = icoClass;
+      document.getElementById('smDesc').textContent = `Este enlace te llevará directamente al perfil oficial de ${netName} del establecimiento (${brand.name}).`;
+
+      const goBtn = document.getElementById('smGoBtn');
+      const okBtn = document.getElementById('smOkBtn');
+      const hint = document.getElementById('smHint');
+
+      if (customUrl) {
+        hint.textContent = customUrl;
+        goBtn.href = customUrl;
+        goBtn.style.display = 'inline-flex';
+        okBtn.style.display = 'none';
+      } else {
+        hint.textContent = 'En tu versión real, al tocar este ícono tus clientes irán directo a tu perfil. Puedes probarlo con tu propio enlace en "Configurar mi enlace".';
+        goBtn.style.display = 'none';
+        okBtn.style.display = 'inline-flex';
       }
+      document.getElementById('socialModal').showModal();
+    }
+
+    document.getElementById('socialIg').addEventListener('click', (e) => {
+      e.preventDefault();
+      openSocialModal('ig');
+    });
+    document.getElementById('socialTt').addEventListener('click', (e) => {
+      e.preventDefault();
+      openSocialModal('tt');
+    });
+    document.getElementById('smConfigBtn').addEventListener('click', () => {
+      document.getElementById('socialModal').close();
+      document.getElementById('openCustomBtn').click();
     });
 
     function setDietFilter(nextDiet, announce = false) {
