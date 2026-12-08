@@ -394,17 +394,34 @@
     .search:focus { border-color: var(--brand-2); }
     .search::placeholder { color: var(--ink-3); }
 
-    /* Fondo de roca natural oscura en el área de platillos */
+    /* Fondo de piedra oscura mate con efecto parallax real */
     .rock-stage {
       position: relative;
       isolation: isolate;
-      min-height: 60vh;
+      overflow: hidden;
+      min-height: 65vh;
       background-color: #0e0a08;
-      background-image:
-        radial-gradient(900px 460px at 50% 0%, rgba(154, 52, 18, 0.14), transparent 68%),
-        linear-gradient(180deg, rgba(12, 9, 7, 0.72) 0%, rgba(12, 9, 7, 0.42) 45%, rgba(12, 9, 7, 0.85) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='5' seed='14' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%234a392c' surfaceScale='6.5' result='l'%3E%3CfeDistantLight azimuth='225' elevation='38'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.52 0 0 0 0.03 0 0.46 0 0 0.025 0 0 0.42 0 0.02 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
-      background-size: auto, auto, 420px 420px;
+    }
+    .rock-stage__bg {
+      position: absolute;
+      inset: -18% 0;
+      z-index: -2;
+      background-image: url('/covers/piedra-oscura-mate.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: repeat-y;
+      will-change: transform;
+      transform: translate3d(0, 0, 0) scale(1.06);
+      filter: brightness(0.68) contrast(1.06);
+    }
+    .rock-stage__veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 460px at 50% 0%, rgba(154, 52, 18, 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(12, 9, 7, 0.72) 0%, rgba(12, 9, 7, 0.34) 45%, rgba(12, 9, 7, 0.84) 100%);
     }
     .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 44px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1153,8 +1170,10 @@
     </div>
   </div>
 
-  <!-- Grilla de platos sobre fondo de roca natural -->
-  <div class="rock-stage">
+  <!-- Grilla de platos sobre fondo de piedra oscura mate con parallax -->
+  <div class="rock-stage" id="rockStage">
+    <div class="rock-stage__bg" id="rockBg" aria-hidden="true"></div>
+    <div class="rock-stage__veil" aria-hidden="true"></div>
     <main class="wrap">
       <section class="grid" id="dishGrid"></section>
     </main>
@@ -2212,6 +2231,31 @@
     applyBrandUI();
     renderDishes();
     updateTimerUI();
+
+    // Parallax suave sobre el fondo de piedra oscura mate
+    (() => {
+      const stage = document.getElementById('rockStage');
+      const bg = document.getElementById('rockBg');
+      if (!stage || !bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let ticking = false;
+      const updateParallax = () => {
+        ticking = false;
+        const rect = stage.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const progress = (vh - rect.top) / (vh + rect.height);
+        const offset = (progress - 0.5) * 140;
+        bg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateParallax();
+    })();
   </script>
 </body>
 </html>
