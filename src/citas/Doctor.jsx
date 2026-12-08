@@ -19,7 +19,7 @@ const ST = {
 }
 const Badge = ({ s }) => <span className={'badge ' + (ST[s]?.[1] || 'n')}>{ST[s]?.[0] || s}</span>
 const Prio = ({ p }) => <span className={'badge ' + (p === 'alta' ? 'r' : 'n')}>{p === 'alta' ? 'Prioridad alta' : 'Prioridad normal'}</span>
-const AI = ({ children = 'Resumen con IA' }) => <span className="ai-tag">✦ {children}</span>
+const AI = ({ children = 'Resumen con IA' }) => <span className="ai-tag">{children}</span>
 
 function Drawer({ open, onClose, title, children, wide }) {
   if (!open) return null
