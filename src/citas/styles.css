@@ -3,11 +3,13 @@
   --purple:#6B46C1; --purple-50:#F1ECFA; --purple-100:#E4D9F7; --pink:#F472B6; --pink-50:#FDEBF4; --green:#10B981; --green-50:#E7F8F1;
   --red:#DC4C64; --red-50:#FDECEF; --amber:#F59E0B; --radius:14px; --shadow:0 1px 2px rgba(45,43,50,.04),0 6px 24px rgba(107,70,193,.06);
 }
-*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(107,70,193,.6) var(--bg)}
+*{box-sizing:border-box}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(107,70,193,.6) var(--bg)}}
 *::-webkit-scrollbar{width:5px;height:5px}
 *::-webkit-scrollbar-track{background:var(--bg)}
 *::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#6B46C1);border-radius:999px}
 *::-webkit-scrollbar-thumb:hover{background:#6B46C1}
+*::-webkit-scrollbar-corner{background:var(--bg)}
 html,body,#root{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
