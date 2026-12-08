@@ -468,19 +468,38 @@
       margin-top: auto;
       padding-top: 5px;
     }
-    .dish__tags span {
+    .dish__tags .dish-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-size: 10.5px;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: var(--r);
       background: var(--paper-2);
       border: 1px solid var(--line);
       color: var(--ink-2);
       font-weight: 500;
+      cursor: pointer;
+      transition: all 180ms;
     }
-    .dish__tags span i { font-size: 12px; color: var(--brand-2); }
+    .dish__tags .dish-tag i { font-size: 12px; color: var(--brand-2); }
+    .dish__tags .dish-tag:hover {
+      border-color: var(--brand-2);
+      color: #fff;
+      background: rgba(234, 88, 12, 0.18);
+    }
+    .dish__tags .dish-tag.is-on {
+      border-color: var(--amber);
+      background: var(--brand);
+      color: #fff;
+    }
+    .dish__tags .dish-tag.is-on i { color: #fff; }
+    .diet__cnt {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      opacity: 0.72;
+      margin-left: 2px;
+    }
 
     /* Floating Cart Bar */
     .cartbar {
@@ -1369,9 +1388,9 @@
       { id: 7, cat: 'pastas', name: 'Risotto de Hongos & Trufa', price: 22.0, icon: 'bowl-steam', img: '', tags: ['sg','fav'], desc: 'Arroz Carnaroli cremoso con hongos porcini, aceite de trufa blanca y crujiente de parmesano.', extras: [{n:'Láminas de trufa extra',p:5.0},{n:'Pollo a la brasa',p:6.0}] },
       { id: 8, cat: 'pastas', name: 'Tagliatelle Arrabbiata Picante', price: 18.0, icon: 'flame', img: '', tags: ['vegano','picante'], desc: 'Pasta fresca artesanal en salsa de tomate San Marzano, ajo confitado, peperoncino y albahaca.', extras: [{n:'Burrata fresca encima',p:5.5},{n:'Queso parmesano 24m',p:3.0}] },
       { id: 9, cat: 'postres', name: 'Tarta Vasca de Queso', price: 9.5, icon: 'cake', img: '', tags: ['fav'], desc: 'Cremosa por dentro y caramelizada por fuera, servida con compota tibia de frutos rojos.', extras: [{n:'Helado de vainilla bourbon',p:3.0}] },
-      { id: 10, cat: 'postres', name: 'Mousse de Cacao 70% Venezolano', price: 9.0, icon: 'cookie', img: '', tags: ['vegano','sg'], desc: 'Chocolate oscuro de origen con flor de sal marina, aceite de oliva extra virgen y avellanas.', extras: [{n:'Shot de espresso',p:2.5}] },
+      { id: 10, cat: 'postres', name: 'Mousse de Cacao 70% & Chile Ancho', price: 9.0, icon: 'cookie', img: '', tags: ['vegano','sg','picante'], desc: 'Chocolate oscuro venezolano con nota sutil de chile ancho ahumado, flor de sal marina y avellanas.', extras: [{n:'Shot de espresso',p:2.5}] },
       { id: 11, cat: 'bebidas', name: 'Negroni Ahumado en Romero', price: 12.0, icon: 'martini', img: '', tags: ['vegano','sg','fav'], desc: 'Gin botánico, vermut rojo reserva y Campari infusionado con humo de romero fresco.', extras: [{n:'Hielo cristal tallado',p:0}] },
-      { id: 12, cat: 'bebidas', name: 'Limonada de Maracuyá & Albahaca', price: 6.5, icon: 'wine', img: '', tags: ['vegano','sg'], desc: 'Sin alcohol · pulpa natural de parchita, albahaca fresca macerada y agua con gas.', extras: [{n:'Jarra para compartir',p:8.0}] },
+      { id: 12, cat: 'bebidas', name: 'Margarita de Maracuyá & Jalapeño', price: 10.5, icon: 'wine', img: '', tags: ['vegano','sg','picante'], desc: 'Pulpa natural de parchita, infusión fresca de jalapeño, albahaca y borde de sal ahumada (disponible sin alcohol).', extras: [{n:'Versión sin alcohol',p:0},{n:'Jarra para compartir',p:14.0}] },
     ];
 
     const CAT_ICONS = { entradas: 'bowl-food', brasas: 'fire', pastas: 'bowl-steam', postres: 'cake', bebidas: 'martini' };
@@ -1521,7 +1540,35 @@
       }
     });
 
+    function setDietFilter(nextDiet, announce = false) {
+      diet = diet === nextDiet && nextDiet !== 'all' ? 'all' : nextDiet;
+      document.querySelectorAll('#dietBar .diet').forEach((x) => {
+        x.classList.toggle('on', x.dataset.diet === diet);
+      });
+      renderDishes();
+      if (announce) {
+        const label = diet === 'all' ? 'Todos los platos' : TAG_META[diet]?.label || diet;
+        showToast(`Filtro activo: ${label}`);
+      }
+    }
+
+    function updateDietCounts() {
+      const base = dishes.filter((d) => cat === 'all' || d.cat === cat);
+      document.querySelectorAll('#dietBar .diet').forEach((btn) => {
+        const key = btn.dataset.diet;
+        const n = key === 'all' ? base.length : base.filter((d) => (d.tags || []).includes(key)).length;
+        let cnt = btn.querySelector('.diet__cnt');
+        if (!cnt) {
+          cnt = document.createElement('span');
+          cnt.className = 'diet__cnt';
+          btn.appendChild(cnt);
+        }
+        cnt.textContent = `(${n})`;
+      });
+    }
+
     function renderDishes() {
+      updateDietCounts();
       const q = document.getElementById('menuSearch').value.trim().toLowerCase();
       const list = dishes.filter((d) => {
         if (cat !== 'all' && d.cat !== cat) return false;
@@ -1531,7 +1578,20 @@
       });
       const grid = document.getElementById('dishGrid');
       if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-3);padding:42px 0">No hay platos que coincidan con ese filtro.</p>';
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;color:var(--ink-3);padding:42px 0;display:flex;flex-direction:column;align-items:center;gap:12px">
+            <p>No hay platos en esta categoría con el filtro seleccionado.</p>
+            <button type="button" class="btn-sec" id="clearFiltersBtn">Ver toda la carta</button>
+          </div>
+        `;
+        document.getElementById('clearFiltersBtn')?.addEventListener('click', () => {
+          cat = 'all';
+          diet = 'all';
+          document.getElementById('menuSearch').value = '';
+          document.querySelectorAll('#catBar .cat').forEach((x) => x.classList.toggle('on', x.dataset.cat === 'all'));
+          document.querySelectorAll('#dietBar .diet').forEach((x) => x.classList.toggle('on', x.dataset.diet === 'all'));
+          renderDishes();
+        });
         return;
       }
       grid.innerHTML = list.map((d) => `
@@ -1547,13 +1607,19 @@
             </div>
             <p>${d.desc}</p>
             <div class="dish__tags">
-              ${(d.tags || []).filter((t) => TAG_META[t]).map((t) => `<span><i class="ph-duotone ph-${TAG_META[t].ico}"></i>${TAG_META[t].label}</span>`).join('')}
+              ${(d.tags || []).filter((t) => TAG_META[t]).map((t) => `<button type="button" class="dish-tag${diet === t ? ' is-on' : ''}" data-filter-tag="${t}" title="Filtrar por ${TAG_META[t].label}"><i class="ph-duotone ph-${TAG_META[t].ico}"></i>${TAG_META[t].label}</button>`).join('')}
             </div>
           </div>
         </article>
       `).join('');
       grid.querySelectorAll('.dish').forEach((el) => {
         el.addEventListener('click', () => openDish(Number(el.dataset.id)));
+      });
+      grid.querySelectorAll('[data-filter-tag]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setDietFilter(btn.dataset.filterTag, true);
+        });
       });
     }
 
@@ -1878,10 +1944,7 @@
       renderDishes();
     }));
     document.querySelectorAll('#dietBar .diet').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('#dietBar .diet').forEach((x) => x.classList.remove('on'));
-      b.classList.add('on');
-      diet = b.dataset.diet;
-      renderDishes();
+      setDietFilter(b.dataset.diet, false);
     }));
     document.getElementById('menuSearch').addEventListener('input', renderDishes);
 
