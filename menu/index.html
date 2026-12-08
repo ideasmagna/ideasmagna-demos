@@ -857,6 +857,142 @@
     }
     .notice-30 i { font-size: 18px; flex-shrink: 0; }
 
+    /* Modal Croquis de Mesas (3 ambientes) */
+    .tbl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(253, 186, 116, 0.35);
+      font-size: 12.5px;
+      color: var(--amber);
+    }
+    .tbl-top__l { display: flex; align-items: center; gap: 8px; }
+    .tbl-top__l i { font-size: 18px; }
+    .tbl-top__l b { font-family: var(--f-mono); color: #fff; font-size: 13px; }
+    .tbl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .tbl-legend__items { display: flex; flex-wrap: wrap; gap: 14px; }
+    .tbl-legend__it { display: inline-flex; align-items: center; gap: 6px; }
+    .tbl-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .tbl-dot--free { background: var(--ok); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .tbl-dot--busy { background: var(--err); opacity: 0.75; }
+    .tbl-dot--sel { background: var(--brand-2); box-shadow: 0 0 8px rgba(245, 158, 11, 0.85); }
+
+    .floorplan {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--r);
+      background: #120c09;
+      border: 1px solid var(--line);
+    }
+    .zone__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .zone__head span { display: inline-flex; align-items: center; gap: 6px; }
+    .zone__head i { font-size: 15px; color: var(--brand-2); }
+    .zone__bar-strip {
+      padding: 6px 8px;
+      border-radius: var(--r);
+      background: linear-gradient(90deg, rgba(154, 52, 18, 0.45), rgba(234, 88, 12, 0.18));
+      border: 1px solid rgba(253, 186, 116, 0.25);
+      text-align: center;
+      font-family: var(--f-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+    }
+    .zone__pool-strip {
+      padding: 7px 8px;
+      border-radius: var(--r);
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.36), rgba(34, 211, 238, 0.18), rgba(14, 116, 144, 0.36));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      text-align: center;
+      font-family: var(--f-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: #67e8f9;
+    }
+    .zone__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1;
+    }
+    .tcard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 180ms;
+      text-align: center;
+    }
+    .tcard i { font-size: 20px; }
+    .tcard strong { font-family: var(--f-mono); font-size: 11.5px; color: #fff; }
+    .tcard small { font-size: 10px; color: var(--ink-3); }
+    .tcard--free {
+      border-color: rgba(52, 211, 153, 0.38);
+      background: rgba(52, 211, 153, 0.06);
+    }
+    .tcard--free i { color: var(--ok); }
+    .tcard--free:hover {
+      border-color: var(--ok);
+      background: rgba(52, 211, 153, 0.15);
+      transform: translateY(-1px);
+    }
+    .tcard--busy {
+      border-color: rgba(251, 113, 133, 0.22);
+      background: rgba(251, 113, 133, 0.05);
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .tcard--busy i { color: var(--err); }
+    .tcard--sel {
+      border-color: var(--brand-2) !important;
+      background: rgba(234, 88, 12, 0.26) !important;
+      box-shadow: 0 0 18px -4px rgba(245, 158, 11, 0.65);
+    }
+    .tcard--sel i { color: var(--amber) !important; }
+    @media (max-width: 720px) {
+      .floorplan { grid-template-columns: 1fr; }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1167,6 +1303,42 @@
     <div class="m-foot">
       <button type="button" class="btn-sec btn-danger" id="edResetAll"><i class="ph ph-arrow-counter-clockwise"></i> Restablecer original</button>
       <button type="button" class="btn-order" style="flex:none" id="edApplyBtn">Guardar y ver mi menú <i class="ph ph-check"></i></button>
+    </div>
+  </dialog>
+
+  <!-- Modal Croquis Interactivo de Mesas (3 ambientes) -->
+  <dialog id="tableModal" class="wide">
+    <div class="m-head">
+      <h2><i class="ph-duotone ph-map-trifold"></i> Seleccionar mesa disponible</h2>
+      <button class="m-x" type="button" data-close="tableModal" aria-label="Cerrar"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="m-body">
+      <div class="tbl-top">
+        <div class="tbl-top__l">
+          <i class="ph-duotone ph-clock-countdown"></i>
+          <span>Próxima mesa por desocuparse en <b id="nextFreeClock">09:45</b> <span id="nextFreeRef" style="color:var(--ink-2)"></span></span>
+        </div>
+        <button type="button" class="btn-sec" id="shuffleTablesBtn" style="padding:5px 10px;font-size:11px">
+          <i class="ph ph-arrows-clockwise"></i> Simular rotación
+        </button>
+      </div>
+
+      <div class="tbl-legend">
+        <div class="tbl-legend__items">
+          <span class="tbl-legend__it"><i class="tbl-dot tbl-dot--free"></i> Disponible</span>
+          <span class="tbl-legend__it"><i class="tbl-dot tbl-dot--busy"></i> Ocupada</span>
+          <span class="tbl-legend__it"><i class="tbl-dot tbl-dot--sel"></i> Seleccionada</span>
+        </div>
+        <span id="tblStats" style="font-family:var(--f-mono);font-size:11px;color:var(--amber)"></span>
+      </div>
+
+      <div class="floorplan" id="floorplanGrid"></div>
+    </div>
+    <div class="m-foot">
+      <span id="tblPickedInfo" style="font-size:12.5px;color:var(--ink-2)">Toca una mesa disponible en el croquis</span>
+      <button type="button" class="btn-order" style="flex:none" id="confirmTableBtn">
+        Confirmar mesa <i class="ph ph-check"></i>
+      </button>
     </div>
   </dialog>
 
@@ -1519,8 +1691,186 @@
       document.querySelectorAll('.mode-box button').forEach((x) => x.classList.remove('on'));
       b.classList.add('on');
       modeKey = b.dataset.mode;
-      showToast(`Modalidad cambiada a ${currentModeLabel()}`);
+      if (modeKey === 'mesa') {
+        openTableModal();
+      } else {
+        showToast(`Modalidad cambiada a ${currentModeLabel()}`);
+      }
     }));
+
+    // ===================== CROQUIS INTERACTIVO DE MESAS (3 AMBIENTES) =====================
+    const ZONES = [
+      {
+        id: 'bar',
+        name: 'Barra del Bar',
+        icon: 'martini',
+        strip: '<div class="zone__bar-strip">BARRA PRINCIPAL · MIXOLOGÍA</div>',
+        tables: [
+          { id: 'B-01', cap: '2p' },
+          { id: 'B-02', cap: '2p' },
+          { id: 'B-03', cap: '2p' },
+          { id: 'B-04', cap: '3p' }
+        ]
+      },
+      {
+        id: 'lounge',
+        name: 'Área de Lounge',
+        icon: 'armchair',
+        strip: '',
+        tables: [
+          { id: 'M-05', cap: '4p' },
+          { id: 'M-06', cap: '4p' },
+          { id: 'M-07', cap: '4p' },
+          { id: 'M-08', cap: '6p' }
+        ]
+      },
+      {
+        id: 'pool',
+        name: 'Área de Piscina',
+        icon: 'waves',
+        strip: '<div class="zone__pool-strip">TERRAZA · PISCINA</div>',
+        tables: [
+          { id: 'P-09', cap: '2p' },
+          { id: 'P-10', cap: '4p' },
+          { id: 'P-11', cap: '4p' },
+          { id: 'P-12', cap: '6p' }
+        ]
+      }
+    ];
+
+    let tableStatus = {};
+    let selectedTableId = 'M-07';
+    let nextFreeSecs = 10 * 60; // 10 minutos
+    let nextFreeTarget = null;
+
+    function randomizeTables() {
+      tableStatus = {};
+      const busyIds = [];
+      ZONES.forEach((z) => {
+        let freeInZone = 0;
+        z.tables.forEach((t) => {
+          const isBusy = Math.random() < 0.48;
+          tableStatus[t.id] = isBusy ? 'busy' : 'free';
+          if (isBusy) busyIds.push({ id: t.id, zone: z.name });
+          else freeInZone++;
+        });
+        // Garantizar al menos 1 mesa libre por ambiente
+        if (freeInZone === 0) {
+          const pick = z.tables[0].id;
+          tableStatus[pick] = 'free';
+        }
+      });
+      // Asegurar que haya al menos 1 ocupada para el contador
+      const allBusy = Object.entries(tableStatus).filter(([, st]) => st === 'busy');
+      if (!allBusy.length) {
+        tableStatus['B-02'] = 'busy';
+      }
+      if (tableStatus[selectedTableId] !== 'free') {
+        const firstFree = Object.keys(tableStatus).find((k) => tableStatus[k] === 'free');
+        if (firstFree) selectedTableId = firstFree;
+      }
+      pickNextFreeTarget();
+      nextFreeSecs = 9 * 60 + 40 + Math.floor(Math.random() * 20);
+    }
+
+    function pickNextFreeTarget() {
+      const busyList = [];
+      ZONES.forEach((z) => z.tables.forEach((t) => {
+        if (tableStatus[t.id] === 'busy') busyList.push({ id: t.id, zone: z.name });
+      }));
+      nextFreeTarget = busyList.length ? busyList[Math.floor(Math.random() * busyList.length)] : null;
+    }
+
+    function paintNextFreeClock() {
+      const clock = document.getElementById('nextFreeClock');
+      const ref = document.getElementById('nextFreeRef');
+      if (!clock) return;
+      if (!nextFreeTarget) {
+        clock.textContent = '00:00';
+        ref.textContent = '· Todas disponibles';
+        return;
+      }
+      const m = Math.floor(nextFreeSecs / 60);
+      const s = nextFreeSecs % 60;
+      clock.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      ref.textContent = `(${nextFreeTarget.id} · ${nextFreeTarget.zone})`;
+    }
+
+    setInterval(() => {
+      if (!nextFreeTarget) return;
+      nextFreeSecs--;
+      if (nextFreeSecs <= 0) {
+        tableStatus[nextFreeTarget.id] = 'free';
+        pickNextFreeTarget();
+        nextFreeSecs = 10 * 60;
+        if (document.getElementById('tableModal').open) renderFloorplan();
+      }
+      paintNextFreeClock();
+    }, 1000);
+
+    function renderFloorplan() {
+      const grid = document.getElementById('floorplanGrid');
+      const total = Object.keys(tableStatus).length;
+      const freeCount = Object.values(tableStatus).filter((v) => v === 'free').length;
+      document.getElementById('tblStats').textContent = `${freeCount}/${total} libres`;
+
+      grid.innerHTML = ZONES.map((z) => `
+        <div class="zone">
+          <div class="zone__head">
+            <span><i class="ph-duotone ph-${z.icon}"></i> ${z.name}</span>
+          </div>
+          ${z.strip}
+          <div class="zone__grid">
+            ${z.tables.map((t) => {
+              const st = tableStatus[t.id] || 'free';
+              const isSel = st === 'free' && t.id === selectedTableId;
+              const cls = st === 'busy' ? 'tcard tcard--busy' : `tcard tcard--free${isSel ? ' tcard--sel' : ''}`;
+              const ico = st === 'busy' ? 'ph-duotone ph-prohibit' : (isSel ? 'ph-duotone ph-check-circle' : 'ph-duotone ph-armchair');
+              return `
+                <button type="button" class="${cls}" data-tid="${t.id}" data-zname="${z.name}" data-cap="${t.cap}" ${st === 'busy' ? 'disabled' : ''}>
+                  <i class="${ico}"></i>
+                  <strong>${t.id}</strong>
+                  <small>${st === 'busy' ? 'Ocupada' : `Libre · ${t.cap}`}</small>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.tcard--free').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTableId = btn.dataset.tid;
+          renderFloorplan();
+        });
+      });
+
+      const activeZone = ZONES.find((z) => z.tables.some((t) => t.id === selectedTableId));
+      const activeT = activeZone?.tables.find((t) => t.id === selectedTableId);
+      document.getElementById('tblPickedInfo').innerHTML = activeT
+        ? `Seleccionada: <strong style="color:#fff">Mesa ${activeT.id}</strong> · ${activeZone.name} (${activeT.cap})`
+        : 'Toca una mesa disponible en el croquis';
+      paintNextFreeClock();
+    }
+
+    function openTableModal() {
+      if (!Object.keys(tableStatus).length) randomizeTables();
+      renderFloorplan();
+      document.getElementById('tableModal').showModal();
+    }
+
+    document.getElementById('shuffleTablesBtn').addEventListener('click', () => {
+      randomizeTables();
+      renderFloorplan();
+    });
+
+    document.getElementById('confirmTableBtn').addEventListener('click', () => {
+      if (!selectedTableId) return;
+      brand.mesa = `Mesa ${selectedTableId}`;
+      document.getElementById('modeMesaLabel').textContent = brand.mesa;
+      document.getElementById('tableModal').close();
+      showToast(`¡Perfecto! Estás pidiendo desde ${brand.mesa}.`);
+    });
     document.querySelectorAll('#catBar .cat').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('#catBar .cat').forEach((x) => x.classList.remove('on'));
       b.classList.add('on');
