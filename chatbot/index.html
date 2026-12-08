@@ -21,7 +21,11 @@
       --accent: #38bdf8;
       --violet: #a855f7;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: rgba(0, 168, 132, 0.72) #0b141a; }
+    *::-webkit-scrollbar { width: 5px; height: 5px; }
+    *::-webkit-scrollbar-track { background: #0b141a; }
+    *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00a884 0%, #38bdf8 100%); border-radius: 999px; }
+    *::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #34d399, #7dd3fc); }
     body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
     a { color: inherit; text-decoration: none; }
 
