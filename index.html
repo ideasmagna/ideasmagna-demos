@@ -518,7 +518,7 @@
         </svg>
       </a>
       <nav class="top__nav">
-        <a class="btn btn--ghost" href="https://ideasmagna.com">← Web</a>
+        <a class="btn btn--ghost" href="https://ideasmagna.com/#demos">← Web</a>
         <a class="btn" href="https://ideasmagna.com/#contacto">Cotizar →</a>
       </nav>
     </div>
@@ -677,6 +677,11 @@
         titleEl.textContent = d.title;
         shortEl.textContent = d.short;
       }
+
+      const targetHash = '#' + d.path.replace(/^\//, '');
+      if (window.location.hash !== targetHash) {
+        try { history.replaceState(null, '', targetHash); } catch {}
+      }
     }
 
     document.getElementById('btnPrev').addEventListener('click', () => render(idx - 1));
@@ -725,7 +730,31 @@
       }
     });
 
-    render(0, false);
+    const SLUG_MAP = {
+      'citas': 0, '01': 0, '1': 0, 'sistema-de-citas': 0,
+      'chatbot': 1, '02': 1, '2': 1, 'asistente-ia': 1,
+      'menu': 2, '03': 2, '3': 2, 'catalogo-interactivo': 2,
+      'dashboard': 3, 'erp': 3, '04': 3, '4': 3, 'dashboard-erp': 3
+    };
+
+    function getIndexFromUrl() {
+      const hashKey = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+      if (hashKey && Object.prototype.hasOwnProperty.call(SLUG_MAP, hashKey)) {
+        return SLUG_MAP[hashKey];
+      }
+      const paramKey = (new URLSearchParams(window.location.search).get('demo') || '').trim().toLowerCase();
+      if (paramKey && Object.prototype.hasOwnProperty.call(SLUG_MAP, paramKey)) {
+        return SLUG_MAP[paramKey];
+      }
+      return 0;
+    }
+
+    window.addEventListener('hashchange', () => {
+      const next = getIndexFromUrl();
+      if (next !== idx) render(next, true);
+    });
+
+    render(getIndexFromUrl(), false);
   </script>
 </body>
 </html>

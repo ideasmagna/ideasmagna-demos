@@ -20,10 +20,10 @@ export default function App() {
       borderBottom: '1px solid rgba(255,255,255,.1)', fontFamily: 'Inter, system-ui, sans-serif'
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <a href="/" style={{ color: '#c4b5fd', fontWeight: 600, textDecoration: 'none' }}>← Volver a Demos</a>
-        <span>DEMO-03 · <b>Sistema de Gestión de Citas Paciente / Doctor</b></span>
+        <a href="/#citas" style={{ color: '#c4b5fd', fontWeight: 600, textDecoration: 'none' }}>← Volver a Demos</a>
+        <span>DEMO-01 · <b>Sistema de Gestión de Citas Paciente / Doctor</b></span>
       </div>
-      <a href="https://ideasmagna.com/#canal" style={{
+      <a href="https://ideasmagna.com/#contacto" style={{
         background: '#7c3aed', color: '#fff', padding: '5px 12px', borderRadius: 6,
         fontWeight: 600, fontSize: 11.5, textDecoration: 'none'
       }}>Quiero un sistema así →</a>
