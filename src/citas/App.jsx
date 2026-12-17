@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import {
-  CaretDown, PlayCircle, Eye, EyeSlash, LockKey, CheckCircle,
-  ShieldCheck, ArrowLeft, X, ArrowRight, GoogleLogo
+  PlayCircle, Eye, EyeSlash, LockKey, CheckCircle,
+  ShieldCheck, ArrowLeft, X, ArrowRight, GoogleLogo,
+  ChatTeardropDots, Stethoscope, Cube, CalendarCheck, Pulse
 } from '@phosphor-icons/react'
 import PatientView, { PublicPreconsultaView } from './Patient.jsx'
 import DoctorView from './Doctor.jsx'
@@ -171,7 +172,7 @@ function DoctorLogin({ onSuccess, onBack, isRegister = false }) {
   )
 }
 
-/* ---------------- Modales Glassmorphic de Bienvenida (Referencias 2 y 3) ---------------- */
+/* ---------------- Modales de Bienvenida · Demo Medic Care ---------------- */
 function ExperienceModal({ kind, onClose, onEnter }) {
   useEffect(() => {
     if (!kind) return
@@ -184,42 +185,40 @@ function ExperienceModal({ kind, onClose, onEnter }) {
   const isDoc = kind === 'doctor'
 
   return (
-    <div className="modal-bg exp-bg" onClick={onClose}>
-      <div className="exp-modal glow-frame" onClick={e => e.stopPropagation()}>
-        <button className="icon-btn exp-close" onClick={onClose} aria-label="Cerrar">
+    <div className="modal-bg mc-modal-bg" onClick={onClose}>
+      <div className="mc-modal" onClick={e => e.stopPropagation()}>
+        <button className="mc-modal__close" onClick={onClose} aria-label="Cerrar">
           <X size={18} weight="bold" />
         </button>
 
-        <div className="exp-icon-wrap">
-          <span
-            className="png-mask exp-png"
-            style={{
-              WebkitMaskImage: `url(/imagenes/${isDoc ? 'estetoscopio.png' : 'whatsapp.png'})`,
-              maskImage: `url(/imagenes/${isDoc ? 'estetoscopio.png' : 'whatsapp.png'})`,
-            }}
-          />
+        <div className="mc-modal__head">
+          <span className="mc-modal__ico" aria-hidden="true">
+            {isDoc ? <Stethoscope size={28} weight="duotone" /> : <ChatTeardropDots size={28} weight="duotone" />}
+          </span>
+          <div>
+            <p className="mc-modal__kicker">{isDoc ? 'ENTORNO CLÍNICO' : 'FLUJO DEL PACIENTE'}</p>
+            <h2 className="mc-modal__title">{isDoc ? 'Panel del especialista' : 'Experiencia del paciente'}</h2>
+          </div>
         </div>
 
         {isDoc ? (
-          <ul className="exp-list">
-            <li>Agenda vinculada a Google Calendar.</li>
-            <li>Vista detallada de pacientes.</li>
-            <li>Área de informes médicos y recetas para pacientes.</li>
-            <li>Botón de impresión en PDF o en físico de informes y recetas.</li>
-            <li>Dictado de recetas por voz con transcripción automática por IA.</li>
-            <li>Base de conocimiento personalizable.</li>
-            <li>Indicadores y gráficos de rendimiento.</li>
-            <li>Respuesta rápida a paciente por WhatsApp desde el panel.</li>
+          <ul className="mc-modal__list">
+            <li>Agenda vinculada a Google Calendar en tiempo real.</li>
+            <li>Expediente clínico detallado y alertas prioritarias.</li>
+            <li>Informes médicos y recetas con impresión en PDF.</li>
+            <li>Dictado por voz con transcripción asistida por IA.</li>
+            <li>Indicadores de rendimiento y base de conocimiento.</li>
           </ul>
         ) : (
-          <p className="exp-copy">
-            Chatee con la asistente en WhatsApp, marque zonas en el mapa corporal 3D y elija su horario de consulta sin instalar nada.
+          <p className="mc-modal__copy">
+            Converse con el asistente inteligente de preconsulta, marque síntomas en el mapa corporal 3D interactivo y reserve su horario de atención en segundos, sin instalar aplicaciones.
           </p>
         )}
 
-        <button className={'exp-cta-btn' + (isDoc ? '' : ' wa-grad')} onClick={onEnter}>
-          <PlayCircle size={32} weight="light" />
-          <span>{isDoc ? 'Dashboard especialista' : 'Probar en vivo como paciente'}</span>
+        <button className={'mc-modal__cta' + (isDoc ? ' is-navy' : ' is-sky')} onClick={onEnter}>
+          <PlayCircle size={24} weight="duotone" />
+          <span>{isDoc ? 'Entrar al dashboard especialista' : 'Probar en vivo como paciente'}</span>
+          <ArrowRight size={17} weight="bold" />
         </button>
       </div>
     </div>
@@ -348,62 +347,111 @@ export default function App() {
       )}
 
       {activeView === 'home' && (
-        <main className="cover-shell">
-          <div className="cover-ambient" aria-hidden="true" />
+        <main className="mc-cover">
+          <div className="mc-bg" aria-hidden="true">
+            <div className="mc-orb mc-orb--1" />
+            <div className="mc-orb mc-orb--2" />
+            <div className="mc-grid-lines" />
+          </div>
 
-          <div className="cover-wrap anim-in">
-            <div className="cover-stage">
-              <div className="cover-sil-col">
-                <img src="/imagenes/silueta.png" alt="Con M de Mi" className="cover-sil" />
-              </div>
+          <header className="mc-top">
+            <a className="mc-top__link" href="/">
+              <ArrowLeft size={15} weight="bold" />
+              <span>Volver a Demos</span>
+            </a>
 
-              <div className="cover-content-col">
-                <h1 className="cover-brand">
-                  <span className="cover-mujer">Con M</span>
-                  <span className="cover-aura">de Mi</span>
-                </h1>
+            <div className="mc-top__brand">
+              <Pulse size={18} weight="bold" />
+              <span>DEMO MEDIC CARE</span>
+            </div>
 
-                <div className="cover-slogan">{BRAND.slogan}</div>
-                <div className="cover-specs">{BRAND.specialties}</div>
+            <button type="button" className="mc-top__link" onClick={() => setHelpOpen(true)}>
+              <span>Guía rápida (10s)</span>
+            </button>
+          </header>
 
-                <div className="cover-prompt">
-                  <span>SELECCIONE LA EXPERIENCIA</span>
-                  <CaretDown size={18} weight="bold" className="bounce-caret" />
+          <section className="mc-stage">
+            <div className="mc-hero">
+              <p className="mc-kicker">PLATAFORMA CLÍNICA INTELIGENTE · ENTORNO INTERACTIVO</p>
+
+              <h1 className="mc-title">
+                <span className="mc-title__light">Demo</span>
+                <span className="mc-title__strong">Medic Care</span>
+              </h1>
+
+              <p className="mc-sub">
+                Preconsulta conversacional, <strong>mapa corporal 3D</strong> y gestión médica sincronizada en tiempo real.
+              </p>
+
+              <div className="mc-metrics" aria-label="Capacidades principales">
+                <div className="mc-metric">
+                  <span className="mc-metric__val">3D</span>
+                  <span className="mc-metric__lbl">Mapa de síntomas</span>
                 </div>
-
-                <div className="cover-actions">
-                  <button className="cover-btn cover-btn-wa" onClick={() => setExpModal('patient')}>
-                    <span
-                      className="png-mask cover-btn-ic wa-tint"
-                      style={{
-                        WebkitMaskImage: 'url(/imagenes/whatsapp.png)',
-                        maskImage: 'url(/imagenes/whatsapp.png)',
-                      }}
-                    />
-                    <span>Experiencia de la paciente</span>
-                  </button>
-
-                  <button className="cover-btn cover-btn-doc" onClick={() => setExpModal('doctor')}>
-                    <span
-                      className="png-mask cover-btn-ic white-tint"
-                      style={{
-                        WebkitMaskImage: 'url(/imagenes/estetoscopio.png)',
-                        maskImage: 'url(/imagenes/estetoscopio.png)',
-                      }}
-                    />
-                    <span>Panel del especialista</span>
-                  </button>
+                <span className="mc-metric__sep" aria-hidden="true" />
+                <div className="mc-metric">
+                  <span className="mc-metric__val">24/7</span>
+                  <span className="mc-metric__lbl">Triaje automático</span>
+                </div>
+                <span className="mc-metric__sep" aria-hidden="true" />
+                <div className="mc-metric">
+                  <span className="mc-metric__val">100%</span>
+                  <span className="mc-metric__lbl">Agenda sincronizada</span>
                 </div>
               </div>
             </div>
 
-            <footer className="cover-foot">
-              <button className="cover-foot-link" onClick={() => setHelpOpen(true)}>
-                ¿Cómo recorrer la demo en 10 segundos?
-              </button>
-              <div className="cover-foot-sub">Demo interactiva en vivo con datos ficticios</div>
-            </footer>
-          </div>
+            <div className="mc-cards">
+              <p className="mc-choose">SELECCIONE LA EXPERIENCIA PARA EXPLORAR</p>
+
+              <div className="mc-cards__grid">
+                <button type="button" className="mc-card mc-card--patient" onClick={() => setExpModal('patient')}>
+                  <div className="mc-card__top">
+                    <span className="mc-card__ico" aria-hidden="true">
+                      <ChatTeardropDots size={26} weight="duotone" />
+                    </span>
+                    <span className="mc-card__num">01</span>
+                  </div>
+                  <div className="mc-card__body">
+                    <span className="mc-card__tag">PORTAL PACIENTE</span>
+                    <h2>Experiencia del paciente</h2>
+                    <p>Chat de preconsulta inteligente, selección anatómica 3D y reserva inmediata.</p>
+                  </div>
+                  <div className="mc-card__foot">
+                    <span>Iniciar recorrido</span>
+                    <ArrowRight size={17} weight="bold" />
+                  </div>
+                </button>
+
+                <button type="button" className="mc-card mc-card--doctor" onClick={() => setExpModal('doctor')}>
+                  <div className="mc-card__top">
+                    <span className="mc-card__ico" aria-hidden="true">
+                      <Stethoscope size={26} weight="duotone" />
+                    </span>
+                    <span className="mc-card__num">02</span>
+                  </div>
+                  <div className="mc-card__body">
+                    <span className="mc-card__tag">PANEL MÉDICO</span>
+                    <h2>Panel del especialista</h2>
+                    <p>Agenda sincronizada, expedientes clínicos, dictado de recetas por voz e informes.</p>
+                  </div>
+                  <div className="mc-card__foot">
+                    <span>Abrir consultorio</span>
+                    <ArrowRight size={17} weight="bold" />
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <footer className="mc-foot">
+            <span className="mc-foot__txt">DEMO INTERACTIVA EN VIVO · DATOS FICTICIOS LOCALES</span>
+            <div className="mc-foot__feats">
+              <span><Cube size={14} weight="duotone" /> Anatomía 3D</span>
+              <span><CalendarCheck size={14} weight="duotone" /> Agenda en vivo</span>
+              <span><ShieldCheck size={14} weight="duotone" /> Sin instalación</span>
+            </div>
+          </footer>
         </main>
       )}
 

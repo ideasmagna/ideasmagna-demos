@@ -3,9 +3,9 @@ export const TODAY = '2026-11-11'
 export const TODAY_LABEL = 'Martes 11 de noviembre'
 
 export const BRAND = {
-  name: 'Con M de Mi',
-  slogan: 'Especialistas en Salud Femenina',
-  specialties: 'Ginecología · Obstetricia · Mama · Fertilidad',
+  name: 'Demo Medic Care',
+  slogan: 'Plataforma Clínica Inteligente',
+  specialties: 'Preconsulta 3D · Agenda Sincronizada · Expediente Digital · Asistente IA',
 }
 
 export const DOCTORS = [
