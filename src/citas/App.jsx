@@ -21,8 +21,8 @@ const AUTH_KEY = 'aura-mujer-demo-auth'
 
 /* ---------------- Pantalla de Login y Registro con Google ---------------- */
 function DoctorLogin({ onSuccess, onBack, isRegister = false }) {
-  const [email, setEmail] = useState('dra.paola@auramujer.mx')
-  const [pass, setPass] = useState('AuraMujer2026')
+  const [email, setEmail] = useState('especialista@mediccare.demo')
+  const [pass, setPass] = useState('MedicCare2026')
   const [showPass, setShowPass] = useState(false)
   const [remember, setRemember] = useState(true)
   const [stage, setStage] = useState('idle') // idle | loading | ok
@@ -78,94 +78,103 @@ function DoctorLogin({ onSuccess, onBack, isRegister = false }) {
   }
 
   return (
-    <main className="login-shell anim-in">
-      <div className="login-card glow-frame">
-        <button type="button" className="link" onClick={onBack} style={{ marginBottom: 14 }}>
-          <ArrowLeft size={16} weight="bold" /> Volver a portada
+    <main className="mc-login-shell anim-in">
+      <div className="mc-bg" aria-hidden="true">
+        <div className="mc-orb mc-orb--1" />
+        <div className="mc-orb mc-orb--2" />
+        <div className="mc-grid-lines" />
+      </div>
+
+      <div className="mc-login-card">
+        <button type="button" className="mc-top__link" onClick={onBack} style={{ marginBottom: 18 }}>
+          <ArrowLeft size={15} weight="bold" />
+          <span>Volver a portada</span>
         </button>
 
-        <div className="login-head">
+        <div className="mc-login-head">
           <div className="mc-modal__ico" aria-hidden="true">
             <Stethoscope size={24} weight="duotone" />
           </div>
           <div>
-            <div className="login-brand">
-              <span className="heavy">Demo</span>
-              <span className="light">Medic Care</span>
-            </div>
-            <div className="login-sub">
-              {isRegister ? 'Alta rápida de consultorio · Paso a paso opcional' : 'Acceso privado para especialistas'}
+            <p className="mc-modal__kicker">{isRegister ? 'ALTA DE CONSULTORIO' : 'ACCESO PRIVADO'}</p>
+            <div className="mc-login-brand">
+              <span className="mc-login-brand__light">Demo</span>
+              <span className="mc-login-brand__strong">Medic Care</span>
             </div>
           </div>
         </div>
 
         {stage === 'ok' ? (
-          <div style={{ textAlign: 'center', padding: '28px 10px' }}>
-            <div className="okmark" style={{ margin: '0 auto 14px', width: 62, height: 62 }}>
-              <CheckCircle size={34} weight="fill" />
+          <div style={{ textAlign: 'center', padding: '26px 10px' }}>
+            <div className="mc-login-ok">
+              <CheckCircle size={32} weight="fill" />
             </div>
-            <h2 style={{ fontSize: 22, marginBottom: 6 }}>Bienvenida, Dra. Paola</h2>
-            <p className="muted" style={{ fontSize: 15 }}>Cargando su agenda y pacientes…</p>
+            <h2 style={{ fontSize: 21, fontWeight: 800, color: '#0a1d37', marginBottom: 6 }}>Acceso verificado</h2>
+            <p style={{ fontSize: 14, color: '#29456b' }}>Cargando su agenda y pacientes…</p>
           </div>
         ) : (
-          <form onSubmit={submit}>
-            {errMsg && <div className="prio alta" style={{ margin: '0 0 12px' }}>{errMsg}</div>}
+          <form onSubmit={submit} className="mc-login-form">
+            {errMsg && <div className="mc-login-err">{errMsg}</div>}
 
             <button
               type="button"
-              className="btn glass block google-login-btn"
+              className="mc-google-btn"
               onClick={handleGoogleAuth}
               disabled={stage === 'loading'}
             >
-              <GoogleLogo size={20} weight="bold" style={{ color: '#0CBCAD' }} />
+              <GoogleLogo size={19} weight="bold" />
               <span>{isRegister ? 'Registrarme con Google (Calendar + Drive)' : 'Continuar con Google'}</span>
             </button>
 
-            <div className="login-divider"><span>o con correo y contraseña</span></div>
+            <div className="mc-login-div"><span>o con correo y contraseña</span></div>
 
-            <label className="lbl">Correo electrónico</label>
-            <input
-              className="inp lg-inp"
-              type="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="nombre@auramujer.mx"
-              required
-            />
-
-            <label className="lbl">Contraseña</label>
-            <div className="pass-wrap">
+            <div className="mc-field">
+              <label className="mc-lbl">CORREO ELECTRÓNICO</label>
               <input
-                className="inp lg-inp"
-                type={showPass ? 'text' : 'password'}
-                value={pass}
-                onChange={e => setPass(e.target.value)}
+                className="mc-inp"
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="especialista@mediccare.demo"
                 required
               />
-              <button
-                type="button"
-                className="pass-eye"
-                onClick={() => setShowPass(s => !s)}
-                aria-label="Mostrar u ocultar contraseña"
-              >
-                {showPass ? <EyeSlash size={20} /> : <Eye size={20} />}
-              </button>
             </div>
 
-            <AppleCheck
-              checked={remember}
-              onChange={setRemember}
-              label="Mantener mi sesión abierta en este dispositivo"
-            />
+            <div className="mc-field">
+              <label className="mc-lbl">CONTRASEÑA</label>
+              <div className="pass-wrap">
+                <input
+                  className="mc-inp"
+                  type={showPass ? 'text' : 'password'}
+                  value={pass}
+                  onChange={e => setPass(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="pass-eye"
+                  onClick={() => setShowPass(s => !s)}
+                  aria-label="Mostrar u ocultar contraseña"
+                >
+                  {showPass ? <EyeSlash size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+            </div>
+
+            <label className="mc-check">
+              <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} />
+              <span>Mantener mi sesión abierta en este dispositivo</span>
+            </label>
 
             <button
               type="submit"
-              className="exp-cta-btn block"
-              style={{ marginTop: 22 }}
+              className="mc-modal__cta is-navy"
+              style={{ marginTop: 6 }}
               disabled={stage === 'loading'}
             >
-              <LockKey size={20} weight="bold" />
+              <LockKey size={19} weight="duotone" />
               <span>{stage === 'loading' ? 'Verificando acceso seguro…' : 'Ingresar a mi consultorio'}</span>
+              <ArrowRight size={16} weight="bold" />
             </button>
           </form>
         )}
