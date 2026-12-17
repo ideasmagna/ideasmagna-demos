@@ -85,11 +85,13 @@ function DoctorLogin({ onSuccess, onBack, isRegister = false }) {
         </button>
 
         <div className="login-head">
-          <img src="/imagenes/silueta.png" alt="Con M de Mi" className="login-sil" />
+          <div className="mc-modal__ico" aria-hidden="true">
+            <Stethoscope size={24} weight="duotone" />
+          </div>
           <div>
             <div className="login-brand">
-              <span className="heavy">Con M</span>
-              <span className="light">de Mi</span>
+              <span className="heavy">Demo</span>
+              <span className="light">Medic Care</span>
             </div>
             <div className="login-sub">
               {isRegister ? 'Alta rápida de consultorio · Paso a paso opcional' : 'Acceso privado para especialistas'}

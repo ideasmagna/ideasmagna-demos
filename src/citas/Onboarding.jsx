@@ -18,7 +18,7 @@ export const DEFAULT_ONBOARDING = {
   wizardDismissed: false,
   calendarConnected: false,
   driveConnected: false,
-  driveFolderName: 'Con M de Mi · Respaldo',
+  driveFolderName: 'Demo Medic Care · Respaldo',
   lastDriveBackup: '',
   whatsappConnected: false,
   whatsappNumber: '',
@@ -112,7 +112,7 @@ export function computeClinicReadiness({ profile, onboarding }) {
 
 export function runDriveBackupSnapshot(profile, onboarding, setOnboarding, toast) {
   const payload = {
-    app: 'Con M de Mi',
+    app: 'Demo Medic Care',
     exportedAt: new Date().toISOString(),
     doctor: {
       name: profile?.name,

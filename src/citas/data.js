@@ -18,7 +18,7 @@ export const DOCTORS = [
 
 export const CLINIC = {
   doctor: 'Dra. Paola Iturralde',
-  place: 'Con M de Mi · Hospital Ángeles del Pedregal',
+  place: 'Demo Medic Care · Hospital Ángeles del Pedregal',
   address: 'Camino Santa Teresa 1055, Héroes de Padierna, CDMX',
 }
 
@@ -162,7 +162,7 @@ export const DEFAULT_LETTERHEAD = {
   cedulaProf: '7845129',
   cedulaEsp: '10948231',
   ssaReg: 'SSA 94821-CDMX',
-  clinicName: 'Con M de Mi · Hospital Ángeles del Pedregal',
+  clinicName: 'Demo Medic Care · Hospital Ángeles del Pedregal',
   address: 'Camino Santa Teresa 1055, Torre Quirúrgica, Consultorio 974, Col. Héroes de Padierna, Magdalena Contreras, C.P. 10700, Ciudad de México',
   phoneMain: '55 5652 9000 ext. 974',
   phoneUrgencies: '55 4120 8890',

@@ -157,10 +157,10 @@ export function Chips({ options, value, onChange, single }) {
 export function DemoTopBar({ goHome, showMobileMenu = false, onToggleMobileMenu }) {
   return (
     <header className="app-mini-bar">
-      <button type="button" className="app-mini-brand" onClick={goHome} title="Con M de Mi">
+      <button type="button" className="app-mini-brand" onClick={goHome} title="Demo Medic Care">
         <span className="brand-orb" />
-        <span className="app-mini-heavy">Con M</span>
-        <span className="app-mini-light">de Mi</span>
+        <span className="app-mini-heavy">Demo</span>
+        <span className="app-mini-light">Medic Care</span>
       </button>
       {showMobileMenu && (
         <button
