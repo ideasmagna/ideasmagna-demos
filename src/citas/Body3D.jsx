@@ -56,8 +56,8 @@ function loadData() {
   if (!dataPromise) {
     const base = import.meta.env.BASE_URL
     dataPromise = Promise.all([
-      fetch(base + '/body3d.json').then(r => r.json()),
-      fetch(base + '/body3d.bin').then(r => r.arrayBuffer()),
+      fetch(base + 'body3d.json').then(r => r.json()),
+      fetch(base + 'body3d.bin').then(r => r.arrayBuffer()),
     ])
   }
   return dataPromise
@@ -236,11 +236,11 @@ export default function Body3D({ selected = [], onToggle, readOnly = false, heig
       {!readOnly && (
         <div className="b3d-mass">
           <span>Delgada</span>
-          <input type="range" min="0" max="1" step="0.01" value={mass} onChange={e => setMass(Number(e.target.value))} aria-label="Complexión" />
+          <input className="arange" type="range" min="0" max="1" step="0.01" value={mass} onChange={e => setMass(Number(e.target.value))} aria-label="Complexión" />
           <span>Robusta</span>
         </div>
       )}
-      {!readOnly && <p className="b3d-hint">Gira el modelo con el dedo o el mouse, ajusta la complexión y toca las zonas donde sientes molestia.</p>}
+      {!readOnly && <p className="b3d-hint">Gire el modelo y toque las zonas con molestia.</p>}
     </div>
   )
 }
