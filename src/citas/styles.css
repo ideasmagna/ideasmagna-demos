@@ -1,54 +1,52 @@
 :root {
-  --teal: #0CBCAD;
-  --teal-dark: #099E91;
-  --teal-soft: rgba(12, 188, 173, 0.12);
-  --bg: #F6F8FB;
+  --teal: #0284c7;
+  --teal-dark: #0a1d37;
+  --teal-soft: rgba(2, 132, 199, 0.12);
+  --bg: #eef5ff;
   --bg-mesh:
-    radial-gradient(at 10% 10%, rgba(12, 188, 173, 0.12) 0px, transparent 50%),
-    radial-gradient(at 88% 12%, rgba(99, 68, 245, 0.10) 0px, transparent 48%),
-    radial-gradient(at 78% 88%, rgba(236, 72, 153, 0.08) 0px, transparent 48%),
-    linear-gradient(180deg, #FAFCFF 0%, #F0F4F9 100%);
-  --glass: rgba(255, 255, 255, 0.78);
-  --glass-strong: rgba(255, 255, 255, 0.92);
-  --glass-subtle: rgba(255, 255, 255, 0.54);
-  --glass-border: rgba(255, 255, 255, 0.92);
-  --line: rgba(73, 73, 73, 0.10);
-  --line-soft: rgba(73, 73, 73, 0.06);
-  --ink: #494949;
-  --text: #565656;
-  --muted: #767676;
-  --accent: #0CBCAD;
-  --accent-2: #6344F5;
-  --accent-soft: rgba(12, 188, 173, 0.12);
-  --accent-glow: rgba(12, 188, 173, 0.28);
-  --pink: #EC4899;
-  --pink-soft: rgba(236, 72, 153, 0.10);
-  --cyan: #0EA5E9;
-  --green: #0CBCAD;
-  --green-soft: rgba(12, 188, 173, 0.13);
-  --red: #E11D48;
-  --red-soft: rgba(225, 29, 72, 0.10);
-  --amber: #D97706;
-  --radius-xl: 26px;
-  --radius-lg: 20px;
-  --radius: 16px;
-  --radius-sm: 12px;
+    radial-gradient(at 10% 10%, rgba(125, 211, 252, 0.34) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.22) 0px, transparent 48%),
+    radial-gradient(at 78% 88%, rgba(15, 45, 84, 0.14) 0px, transparent 50%),
+    linear-gradient(155deg, #f5faff 0%, #e7f2ff 52%, #dbeafe 100%);
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-strong: rgba(255, 255, 255, 0.95);
+  --glass-subtle: rgba(240, 248, 255, 0.72);
+  --glass-border: rgba(14, 165, 233, 0.24);
+  --line: rgba(10, 29, 55, 0.12);
+  --line-soft: rgba(10, 29, 55, 0.07);
+  --ink: #0a1d37;
+  --text: #1e3a5f;
+  --muted: #4b698f;
+  --accent: #0284c7;
+  --accent-2: #0a1d37;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-glow: rgba(10, 29, 55, 0.26);
+  --pink: #0369a1;
+  --pink-soft: rgba(2, 132, 199, 0.10);
+  --cyan: #0284c7;
+  --green: #0d9488;
+  --green-soft: rgba(13, 148, 136, 0.12);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --amber: #d97706;
+  --radius-xl: 8px;
+  --radius-lg: 6px;
+  --radius: 6px;
+  --radius-sm: 5px;
   --shadow-glass:
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 10px 34px -8px rgba(15, 23, 42, 0.08),
-    0 2px 6px rgba(15, 23, 42, 0.03);
+    0 14px 36px -14px rgba(10, 29, 55, 0.14),
+    0 2px 6px rgba(10, 29, 55, 0.04);
   --shadow-float:
     0 1px 0 rgba(255, 255, 255, 0.98) inset,
-    0 24px 60px -12px rgba(15, 23, 42, 0.16),
-    0 4px 16px rgba(15, 23, 42, 0.06);
+    0 24px 60px -16px rgba(10, 29, 55, 0.24),
+    0 4px 16px rgba(10, 29, 55, 0.08);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-elastic: cubic-bezier(0.34, 1.42, 0.64, 1);
 }
 
 * {
   box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 116, 139, 0.22) transparent;
 }
 
 /* Scrollbar ultradelgado y elegante */
@@ -6922,4 +6920,101 @@ p, li, small, .muted, .page-sub {
   place-items: center;
   background: #0a1d37;
   color: #7dd3fc;
+}
+
+
+/* ==========================================================================
+   DEMO MEDIC CARE — Unificación completa de la interfaz interna
+   (Dashboard Especialista, Chat Paciente, Preconsulta 3D, Recetas y Modales)
+   ========================================================================== */
+.btn,
+.btn.primary,
+.btn.primary-glow,
+.btn.glass,
+.btn.ghost,
+.exp-cta-btn,
+.inp,
+.lg-inp,
+.card,
+.kpi,
+.modal,
+.drawer,
+.seg,
+.seg button,
+.chip,
+.pat-tabs,
+.pat-tab,
+.doc-nav button,
+.side-nav button,
+.nav-btn {
+  border-radius: 6px !important;
+}
+
+.btn.primary,
+.btn.primary-glow,
+.exp-cta-btn {
+  background: linear-gradient(135deg, #0a1d37 0%, #173b6e 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(125, 211, 252, 0.24) !important;
+  box-shadow: 0 10px 24px -10px rgba(10, 29, 55, 0.55) !important;
+}
+.btn.primary:hover,
+.btn.primary-glow:hover,
+.exp-cta-btn:hover {
+  background: linear-gradient(135deg, #0f2d54 0%, #0284c7 100%) !important;
+}
+
+/* Badges y etiquetas internas sin fondos tipo píldora: tipografía nítida con alto contraste */
+.badge,
+.prio,
+.ai-tag,
+.pill,
+.status-pill,
+.tag {
+  border-radius: 4px !important;
+  text-shadow: 0 1px 4px rgba(10, 29, 55, 0.1);
+}
+
+/* Selector superior del área de paciente (Chat / Preevaluación 3D) */
+.pat-tabs,
+.seg {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(14, 165, 233, 0.28) !important;
+  box-shadow: 0 10px 26px -14px rgba(10, 29, 55, 0.22) !important;
+}
+.pat-tab.on,
+.seg button.on {
+  background: #0a1d37 !important;
+  color: #ffffff !important;
+}
+
+/* Cabecera del simulador de chat paciente en azul marino + azul cielo */
+.wa-head {
+  background: linear-gradient(135deg, #0a1d37 0%, #153663 100%) !important;
+}
+.wa-av {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  border-radius: 6px !important;
+}
+.wa-input button {
+  background: #0a1d37 !important;
+  border-radius: 6px !important;
+}
+
+/* Tarjetas del dashboard especialista con acento azul marino y borde azul pastel */
+.card,
+.kpi {
+  border: 1px solid rgba(14, 165, 233, 0.22) !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(238, 246, 255, 0.88)) !important;
+}
+.doc-nav button.on,
+.side-nav button.on,
+.nav-item.on {
+  background: #0a1d37 !important;
+  color: #ffffff !important;
+}
+.doc-nav button.on svg,
+.side-nav button.on svg,
+.nav-item.on svg {
+  color: #7dd3fc !important;
 }
