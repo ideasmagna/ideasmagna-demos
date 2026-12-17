@@ -1758,7 +1758,7 @@ export function KnowledgeUploadCenter({ toast }) {
       const hit = all.find(i => i.q.toLowerCase().split(/\W+/).filter(w => w.length > 4).some(w => s.includes(w)))
       setSimResult({
         kind: 'chat',
-        text: hit ? hit.a : 'No está en la base aprobada: se escala a la Dra. Paola con resumen.',
+        text: hit ? hit.a : 'No está en la base aprobada: se escala al Dr. Alejandro Mendoza con resumen.',
       })
     }
   }

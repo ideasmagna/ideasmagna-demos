@@ -9,7 +9,7 @@ export const BRAND = {
 }
 
 export const DOCTORS = [
-  { id: 'paola', initials: 'PI', name: 'Dra. Paola Iturralde', specialty: 'Ginecología, Obstetricia y Senología', room: 'Consultorio 974' },
+  { id: 'paola', initials: 'AM', name: 'Dr. Alejandro Mendoza', specialty: 'Medicina Interna y Ginecología', room: 'Consultorio 974' },
   { id: 'elena', initials: 'EV', name: 'Dra. Elena Villaseñor', specialty: 'Biología de la Reproducción y Fertilidad', room: 'Consultorio 976' },
   { id: 'camila', initials: 'CM', name: 'Dra. Camila Montiel', specialty: 'Senología y Patología Mamaria', room: 'Consultorio 975' },
   { id: 'andres', initials: 'AR', name: 'Dr. Andrés Rivas', specialty: 'Medicina Materno-Fetal y Obstetricia', room: 'Consultorio 978' },
@@ -17,9 +17,9 @@ export const DOCTORS = [
 ]
 
 export const CLINIC = {
-  doctor: 'Dra. Paola Iturralde',
-  place: 'Demo Medic Care · Hospital Ángeles del Pedregal',
-  address: 'Camino Santa Teresa 1055, Héroes de Padierna, CDMX',
+  doctor: 'Dr. Alejandro Mendoza',
+  place: 'Demo Medic Care · Centro Médico Integral',
+  address: 'Av. Principal 1055, Torre Clínica, Consultorio 974',
 }
 
 export const DAYS = [
@@ -155,20 +155,20 @@ export const PREEVALS = [
 ]
 
 export const DEFAULT_LETTERHEAD = {
-  doctorName: 'Dra. Paola Iturralde Rosas Priego',
-  specialty: 'Especialista en Ginecología, Obstetricia y Senología',
-  subspecialty: 'Biología de la Reproducción Humana y Colposcopía',
-  university: 'Universidad Nacional Autónoma de México (UNAM) · Certificada por COMEGO',
+  doctorName: 'Dr. Alejandro Mendoza Castillo',
+  specialty: 'Especialista en Medicina Interna y Ginecología',
+  subspecialty: 'Atención Clínica Integral y Diagnóstico Avanzado',
+  university: 'Facultad de Medicina · Certificado Consejo Médico',
   cedulaProf: '7845129',
   cedulaEsp: '10948231',
-  ssaReg: 'SSA 94821-CDMX',
-  clinicName: 'Demo Medic Care · Hospital Ángeles del Pedregal',
-  address: 'Camino Santa Teresa 1055, Torre Quirúrgica, Consultorio 974, Col. Héroes de Padierna, Magdalena Contreras, C.P. 10700, Ciudad de México',
+  ssaReg: 'REG-94821-MC',
+  clinicName: 'Demo Medic Care · Centro Médico Integral',
+  address: 'Av. Principal 1055, Torre Clínica, Consultorio 974',
   phoneMain: '55 5652 9000 ext. 974',
   phoneUrgencies: '55 4120 8890',
   whatsapp: '55 4120 8890',
-  email: 'consulta@auramujer.mx',
-  website: 'www.auramujer.mx',
+  email: 'consulta@medicare.com',
+  website: 'www.medicare.com',
   logoUrl: '/imagenes/silueta.png',
   secondaryLogoUrl: '',
   accentColor: '#0CBCAD',

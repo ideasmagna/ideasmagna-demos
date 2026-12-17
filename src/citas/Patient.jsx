@@ -406,7 +406,7 @@ function Chat({ doc, onOpenPreeval, pendingFolio, clearPending, goDoctor, onCase
     if (/(colposc)/.test(s)) return act('faq:¿Cómo me preparo para la colposcopía?')
     if (/(dolor|tomar|medic|pastilla|ibuprofeno|duele|embaraz|síntoma|sintoma)/.test(s)) {
       return say([{
-        text: 'Como es una duda médica, ya se la envié con un resumen a la Dra. Paola para que te responda personalmente. ¿Deseas ir agendando consulta?',
+        text: 'Como es una duda médica, ya se la envié con un resumen al Dr. Alejandro Mendoza para que te responda personalmente. ¿Deseas ir agendando consulta?',
         ai: true,
         buttons: [{ label: 'Agendar cita', act: 'agendar' }],
       }])
@@ -421,7 +421,7 @@ function Chat({ doc, onOpenPreeval, pendingFolio, clearPending, goDoctor, onCase
   return (
     <div className="wa">
       <div className="wa-head">
-        <div className="wa-av">CM</div>
+        <div className="wa-av">MC</div>
         <div className="grow">
           <b>{BRAND.name} · {doc.name.split(' ').slice(0, 2).join(' ')}</b>
           <span>
@@ -518,7 +518,7 @@ function Chat({ doc, onOpenPreeval, pendingFolio, clearPending, goDoctor, onCase
 
       <Modal open={privacyModal} onClose={() => setPrivacyModal(false)} title="Aviso de Privacidad Simplificado" small>
         <p className="muted" style={{ marginTop: 0 }}>
-          La <b>Dra. Paola Iturralde</b> es responsable del resguardo de tus datos personales, utilizados únicamente para agendar y preparar tu valoración médica.
+          El <b>Dr. Alejandro Mendoza</b> es responsable del resguardo de tus datos personales, utilizados únicamente para agendar y preparar tu valoración médica.
         </p>
         <p className="muted">
           En WhatsApp solo se registra tu nombre, número telefónico y horario elegido. Puedes solicitar la eliminación de tus datos en cualquier momento.

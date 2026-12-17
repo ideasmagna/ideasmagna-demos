@@ -21,7 +21,7 @@ const AUTH_KEY = 'aura-mujer-demo-auth'
 
 /* ---------------- Pantalla de Login y Registro con Google ---------------- */
 function DoctorLogin({ onSuccess, onBack, isRegister = false }) {
-  const [email, setEmail] = useState('especialista@mediccare.demo')
+  const [email, setEmail] = useState('dr.mendoza@medicare.com')
   const [pass, setPass] = useState('MedicCare2026')
   const [showPass, setShowPass] = useState(false)
   const [remember, setRemember] = useState(true)
@@ -135,7 +135,7 @@ function DoctorLogin({ onSuccess, onBack, isRegister = false }) {
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="especialista@mediccare.demo"
+                placeholder="dr.mendoza@medicare.com"
                 required
               />
             </div>

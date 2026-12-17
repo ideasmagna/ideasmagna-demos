@@ -365,7 +365,7 @@ function buildWeekDays(mondayISO) {
   })
 }
 
-function shortDoctorTitle(fullName = 'Dra. Paola Iturralde') {
+function shortDoctorTitle(fullName = 'Dr. Alejandro Mendoza') {
   const parts = fullName.trim().split(/\s+/)
   if (/^dr(a)?\.?$/i.test(parts[0]) && parts[1]) {
     const prefix = parts[0].endsWith('.') ? parts[0] : parts[0] + '.'
@@ -2694,11 +2694,11 @@ const normalizeSec = s => {
 
 const DEFAULT_PROFILE = {
   id: 'paola',
-  slug: 'dra-paola',
+  slug: 'dr-mendoza',
   name: DOCTORS[0].name,
   specialty: DOCTORS[0].specialty,
   room: DOCTORS[0].room,
-  email: 'dra.paola@auramujer.mx',
+  email: 'dr.mendoza@medicare.com',
   phone: '55 4120 8890',
   birthDate: '1984-06-15',
   notifyTeamBirthday: true,
